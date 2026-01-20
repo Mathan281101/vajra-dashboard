@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import {
   BarChart,
   Bar,
@@ -5,32 +6,46 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  Legend,
-} from "recharts";
+} from 'recharts';
+import { CHART_COLORS } from '../../utils/constants';
 
 export default function CustomBarChart({ data, title }) {
   return (
     <div>
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 gap-2">
         <h3 className="font-semibold text-sm">{title}</h3>
         <div className="flex items-center gap-4 text-xs">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 bg-blue-900 rounded-sm" />
+            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: CHART_COLORS.BLUE_DARK }} />
             <span>Open</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 bg-blue-300 rounded-sm" />
+            <div className="w-3 h-3 rounded-sm" style={{ backgroundColor: CHART_COLORS.BLUE_LIGHT }} />
             <span>Closed</span>
           </div>
         </div>
       </div>
       <ResponsiveContainer width="100%" height={280}>
         <BarChart data={data} barGap={0}>
-          <XAxis dataKey="name" tick={{ fontSize: 11 }} />
+          <XAxis
+            dataKey="name"
+            tick={{ fontSize: 11 }}
+            angle={-45}
+            textAnchor="end"
+            height={80}
+          />
           <YAxis tick={{ fontSize: 11 }} />
           <Tooltip />
-          <Bar dataKey="open" fill="#1e3a8a" radius={[4, 4, 0, 0]} />
-          <Bar dataKey="closed" fill="#93c5fd" radius={[4, 4, 0, 0]} />
+          <Bar
+            dataKey="open"
+            fill={CHART_COLORS.BLUE_DARK}
+            radius={[4, 4, 0, 0]}
+          />
+          <Bar
+            dataKey="closed"
+            fill={CHART_COLORS.BLUE_LIGHT}
+            radius={[4, 4, 0, 0]}
+          />
         </BarChart>
       </ResponsiveContainer>
       <p className="text-xs text-gray-500 text-center mt-2">
@@ -39,3 +54,14 @@ export default function CustomBarChart({ data, title }) {
     </div>
   );
 }
+
+CustomBarChart.propTypes = {
+  data: PropTypes.arrayOf(
+    PropTypes.shape({
+      name: PropTypes.string.isRequired,
+      open: PropTypes.number.isRequired,
+      closed: PropTypes.number.isRequired,
+    })
+  ).isRequired,
+  title: PropTypes.string.isRequired,
+};

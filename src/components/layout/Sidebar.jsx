@@ -1,19 +1,17 @@
+import React, { useState, useEffect } from 'react';
+import PropTypes from 'prop-types';
 import {
   ChevronLeft,
+  ChevronRight,
   Users,
   LogOut,
-  ChevronRight,
-  Menu,
-  X,
-} from "lucide-react";
-import React, { useState, useEffect } from "react";
-import {
   BarChart3,
   Shield,
   FileText,
   Handshake,
   HelpCircle,
-} from "lucide-react";
+} from 'lucide-react';
+import MobileHeader from './MobileHeader';
 
 const Sidebar = ({ className }) => {
   const [isCollapsed, setIsCollapsed] = useState(false);
@@ -30,14 +28,10 @@ const Sidebar = ({ className }) => {
     };
 
     checkScreenSize();
-    window.addEventListener("resize", checkScreenSize);
+    window.addEventListener('resize', checkScreenSize);
 
-    // Close sidebar on screen resize to desktop
     return () => {
-      window.removeEventListener("resize", checkScreenSize);
-      if (window.innerWidth >= 768) {
-        setIsMobileOpen(false);
-      }
+      window.removeEventListener('resize', checkScreenSize);
     };
   }, []);
 
@@ -54,68 +48,52 @@ const Sidebar = ({ className }) => {
   };
 
   const mainMenuItems = [
-    { icon: BarChart3, label: "Dashboard", active: true, slug: "/dashboard" },
+    { icon: BarChart3, label: 'Dashboard', active: true, slug: '/dashboard' },
     {
       icon: Shield,
-      label: "Assets",
+      label: 'Assets',
       active: false,
-      slug: "/assets",
+      slug: '/assets',
       hasDropdown: true,
     },
-    { icon: FileText, label: "Incidents", active: false, slug: "/incidents" },
-    { icon: Handshake, label: "Services", active: false, slug: "/services" },
-    { icon: Users, label: "Request", active: false, slug: "/request" },
+    { icon: FileText, label: 'Incidents', active: false, slug: '/incidents' },
+    { icon: Handshake, label: 'Services', active: false, slug: '/services' },
+    { icon: Users, label: 'Request', active: false, slug: '/request' },
     {
       icon: Users,
-      label: "Users",
+      label: 'Users',
       active: false,
-      slug: "/users",
+      slug: '/users',
       hasDropdown: true,
     },
     {
       icon: BarChart3,
-      label: "Reports",
+      label: 'Reports',
       active: false,
-      slug: "/reports",
+      slug: '/reports',
       hasDropdown: true,
     },
   ];
 
   const bottomMenuItems = [
-    { icon: HelpCircle, label: "Contact us", active: false, slug: "/contact" },
-    { icon: LogOut, label: "Log Out", active: false, slug: "/logout" },
+    { icon: HelpCircle, label: 'Contact us', active: false, slug: '/contact' },
+    { icon: LogOut, label: 'Log Out', active: false, slug: '/logout' },
   ];
 
   // Mobile overlay for sidebar
   if (isMobile) {
     return (
       <>
-        {/* Mobile Header */}
-        <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-b-[#2D3748] bg-[#1B2535] px-4">
-          <div className="flex items-center space-x-3">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2D3748]">
-              <span className="text-lg font-bold text-white">V</span>
-            </div>
-            <span className="text-lg font-bold text-white">Vajra</span>
-          </div>
-          <button
-            onClick={toggleSidebar}
-            aria-label="Toggle Sidebar"
-            className="cursor-pointer rounded-lg p-2 text-white hover:bg-[#2D3748]"
-          >
-            {isMobileOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
-          </button>
-        </header>
+        <MobileHeader onMenuToggle={toggleSidebar} isMenuOpen={isMobileOpen} />
 
         {/* Mobile Sidebar Overlay */}
         {isMobileOpen && (
           <div
             className="fixed inset-0 z-50 bg-black bg-opacity-50"
             onClick={closeMobileSidebar}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation menu"
           >
             <div
               className="fixed left-0 top-0 h-full w-64 bg-[#1B2535] shadow-xl"
@@ -132,7 +110,7 @@ const Sidebar = ({ className }) => {
                 <button
                   onClick={closeMobileSidebar}
                   aria-label="Close Sidebar"
-                  className="absolute top-6 -right-3 cursor-pointer rounded-full border border-[#2D3748] bg-[#2D3748] p-1.5 text-white hover:bg-[#374151] shadow-sm"
+                  className="absolute top-6 -right-3 cursor-pointer rounded-full border border-[#2D3748] bg-[#2D3748] p-1.5 text-white hover:bg-[#374151] shadow-sm transition-colors"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -147,11 +125,15 @@ const Sidebar = ({ className }) => {
                       <li key={idx} onClick={closeMobileSidebar}>
                         <a
                           href={item.slug}
-                          className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors ${item.active ? "bg-blue-500/20 text-blue-400" : "text-gray-300 hover:bg-[#2D3748]"}`}
+                          className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors ${item.active
+                              ? 'bg-blue-500/20 text-blue-400'
+                              : 'text-gray-300 hover:bg-[#2D3748]'
+                            }`}
                         >
                           <div className="flex items-center space-x-3">
                             <Icon
-                              className={`h-5 w-5 ${item.active ? "text-blue-400" : "text-gray-400"}`}
+                              className={`h-5 w-5 ${item.active ? 'text-blue-400' : 'text-gray-400'
+                                }`}
                             />
                             <span className="font-medium">{item.label}</span>
                           </div>
@@ -171,17 +153,21 @@ const Sidebar = ({ className }) => {
                 <div className="px-4">
                   {bottomMenuItems.map((item, idx) => {
                     const Icon = item.icon;
-                    const isLogout = item.label === "Log Out";
+                    const isLogout = item.label === 'Log Out';
                     return (
                       <a
                         key={idx}
                         href={item.slug}
                         onClick={closeMobileSidebar}
-                        className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors ${isLogout ? "text-red-400 hover:text-red-300 hover:bg-red-500/10" : "text-gray-300 hover:bg-[#2D3748]"}`}
+                        className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors ${isLogout
+                            ? 'text-red-400 hover:text-red-300 hover:bg-red-500/10'
+                            : 'text-gray-300 hover:bg-[#2D3748]'
+                          }`}
                       >
                         <div className="flex items-center space-x-3">
                           <Icon
-                            className={`h-5 w-5 ${isLogout ? "text-red-400" : "text-gray-400"}`}
+                            className={`h-5 w-5 ${isLogout ? 'text-red-400' : 'text-gray-400'
+                              }`}
                           />
                           <span className="font-medium">{item.label}</span>
                         </div>
@@ -217,35 +203,30 @@ const Sidebar = ({ className }) => {
   // Tablet and Desktop Sidebar
   return (
     <aside
-      className={`hidden h-screen flex-col border-r border-r-[#2D3748] bg-[#1B2535] md:flex ${
-        isTablet && !isCollapsed ? 'w-20' : isCollapsed ? 'w-20' : 'w-64'
-      } ${className || ''}`}
+      className={`hidden h-screen flex-col border-r border-r-[#2D3748] bg-[#1B2535] md:flex ${isTablet && !isCollapsed ? 'w-20' : isCollapsed ? 'w-20' : 'w-64'
+        } ${className || ''}`}
     >
       {/* Header with Vajra logo */}
       <div className="relative border-b border-b-[#2D3748] px-6 py-5">
         <div className="flex items-center space-x-3">
-          <img
-            src="../../../assets/logo.png"
-            alt="Vajra Logo"
-            className="h-8 w-8 object-contain"
-          />
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2D3748]">
+            <span className="text-lg font-bold text-white">V</span>
+          </div>
           <span
-            className={`text-lg font-bold text-white transition-opacity duration-200 ${
-              (isTablet && !isCollapsed) || isCollapsed ? 'hidden opacity-0' : ''
-            }`}
+            className={`text-lg font-bold text-white transition-opacity duration-200 ${(isTablet && !isCollapsed) || isCollapsed ? 'hidden opacity-0' : ''
+              }`}
           >
             Vajra
           </span>
         </div>
         <button
           onClick={toggleSidebar}
-          aria-label="Toggle Sidebar"
-          className="absolute top-6 -right-3 cursor-pointer rounded-full border border-[#2D3748] bg-[#2D3748] p-1.5 text-white hover:bg-[#374151] shadow-sm"
+          aria-label={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+          className="absolute top-6 -right-3 cursor-pointer rounded-full border border-[#2D3748] bg-[#2D3748] p-1.5 text-white hover:bg-[#374151] shadow-sm transition-colors"
         >
           <ChevronLeft
-            className={`h-4 w-4 transition-transform duration-200 ${
-              isCollapsed ? 'rotate-180' : ''
-            }`}
+            className={`h-4 w-4 transition-transform duration-200 ${isCollapsed ? 'rotate-180' : ''
+              }`}
           />
         </button>
       </div>
@@ -261,23 +242,21 @@ const Sidebar = ({ className }) => {
               <li key={idx}>
                 <a
                   href={item.slug}
-                  className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors ${
-                    item.active
+                  className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors ${item.active
                       ? 'bg-blue-500/20 text-blue-400'
                       : 'text-gray-300 hover:bg-[#2D3748]'
-                  }`}
+                    }`}
                   title={shouldCollapseLabels ? item.label : ''}
+                  aria-label={item.label}
                 >
                   <div className="flex items-center space-x-3">
                     <Icon
-                      className={`h-5 w-5 ${
-                        item.active ? 'text-blue-400' : 'text-gray-400'
-                      }`}
+                      className={`h-5 w-5 ${item.active ? 'text-blue-400' : 'text-gray-400'
+                        }`}
                     />
                     <span
-                      className={`font-medium transition-opacity duration-200 ${
-                        shouldCollapseLabels ? 'hidden opacity-0' : ''
-                      }`}
+                      className={`font-medium transition-opacity duration-200 ${shouldCollapseLabels ? 'hidden opacity-0' : ''
+                        }`}
                     >
                       {item.label}
                     </span>
@@ -306,23 +285,21 @@ const Sidebar = ({ className }) => {
               <a
                 key={idx}
                 href={item.slug}
-                className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors ${
-                  isLogout
+                className={`flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors ${isLogout
                     ? 'text-red-400 hover:text-red-300 hover:bg-red-500/10'
                     : 'text-gray-300 hover:bg-[#2D3748]'
-                }`}
+                  }`}
                 title={shouldCollapseLabels ? item.label : ''}
+                aria-label={item.label}
               >
                 <div className="flex items-center space-x-3">
                   <Icon
-                    className={`h-5 w-5 ${
-                      isLogout ? 'text-red-400' : 'text-gray-400'
-                    }`}
+                    className={`h-5 w-5 ${isLogout ? 'text-red-400' : 'text-gray-400'
+                      }`}
                   />
                   <span
-                    className={`font-medium transition-opacity duration-200 ${
-                      shouldCollapseLabels ? 'hidden opacity-0' : ''
-                    }`}
+                    className={`font-medium transition-opacity duration-200 ${shouldCollapseLabels ? 'hidden opacity-0' : ''
+                      }`}
                   >
                     {item.label}
                   </span>
@@ -334,9 +311,8 @@ const Sidebar = ({ className }) => {
 
         {/* Footer */}
         <div
-          className={`mt-6 border-t border-t-[#2D3748] px-6 py-4 transition-opacity duration-200 ${
-            (isTablet && !isCollapsed) || isCollapsed ? 'opacity-0' : ''
-          }`}
+          className={`mt-6 border-t border-t-[#2D3748] px-6 py-4 transition-opacity duration-200 ${(isTablet && !isCollapsed) || isCollapsed ? 'opacity-0' : ''
+            }`}
         >
           <div className="flex items-center space-x-3">
             <img
@@ -357,6 +333,10 @@ const Sidebar = ({ className }) => {
       </div>
     </aside>
   );
+};
+
+Sidebar.propTypes = {
+  className: PropTypes.string,
 };
 
 export default Sidebar;

@@ -1,3 +1,6 @@
+import PropTypes from 'prop-types';
+import { sectionDataPropType } from '../../utils/propTypes';
+
 export default function SectionCard({ title, data }) {
     return (
         <div className="bg-white rounded-xl shadow-sm border border-gray-200">
@@ -8,17 +11,16 @@ export default function SectionCard({ title, data }) {
 
             {/* Content */}
             <div className="p-4">
-                <div className="">
+                <div className="space-y-3">
                     {data.map((item, index) => (
-                        <div 
-                            key={index} 
-                            className=" px-2 mb-4 flex flex-row items-start justify-between"
+                        <div
+                            key={index}
+                            className="px-2 flex flex-row items-center justify-between"
                         >
-
-                                <p className="text-xs text-gray-600">{item.label}</p>
-                                <p className={`text-lg font-bold ${item.color || "text-gray-900"}`}>
-                                    {item.value}
-                                </p>
+                            <p className="text-xs text-gray-600">{item.label}</p>
+                            <p className={`text-base sm:text-lg font-bold ${item.color || 'text-gray-900'}`}>
+                                {item.value}
+                            </p>
                         </div>
                     ))}
                 </div>
@@ -26,3 +28,8 @@ export default function SectionCard({ title, data }) {
         </div>
     );
 }
+
+SectionCard.propTypes = {
+    title: PropTypes.string.isRequired,
+    data: sectionDataPropType.isRequired,
+};
